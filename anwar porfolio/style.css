@@ -1,0 +1,193 @@
+:root {
+    --bg-color: #ffffff;
+    /* Current Instagram often uses white in light mode, or #000 for dark */
+    --text-color: #262626;
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --accent-color: #0095f6;
+    --border-color: #dbdbdb;
+}
+
+/* User might prefer Dark Mode by default if strict "Instagram model" usually implies the modern dark look, 
+   but the screenshot sent was white bg/dark text. I will stick to Light Mode to match the Screenshot exactly. */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #000000;
+        --text-color: #ffffff;
+        --header-bg: rgba(0, 0, 0, 0.9);
+        --border-color: #363636;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Top App Header - keeping it simple/hidden if we want pure full screen post focus */
+.top-header {
+    display: none;
+    /* User asked for "header section anwar vk name" ON THE POST model */
+}
+
+/* Main Scroll Container */
+.scroll-container {
+    height: 100%;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    /* Hide scrollbars */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Post Structure */
+.post {
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    /* For "Feed" look in full screen:
+       - Header at top
+       - Image in middle (taking available space)
+       - Footer/Dots at bottom
+    */
+    background-color: var(--bg-color);
+}
+
+.post-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    flex-shrink: 0;
+    /* Header doesn't shrink */
+    border-bottom: 0.5px solid var(--border-color);
+    /* Optional separation */
+}
+
+.profile-pic {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ccc;
+    /* Placeholder gray */
+    background-image: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    /* Instagram ring colors */
+    border: 2px solid transparent;
+    margin-right: 12px;
+    position: relative;
+}
+
+.profile-pic::after {
+    /* Inner white border for the ring effect */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    border: 2px solid var(--bg-color);
+}
+
+.post-meta {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.username {
+    font-weight: 600;
+    margin-right: 6px;
+    color: var(--text-color);
+}
+
+.time {
+    color: #8e8e8e;
+    /* Subtle gray */
+    font-size: 14px;
+}
+
+.post-options {
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* Horizontal Slider */
+.image-slider {
+    flex-grow: 1;
+    /* Takes remaining space */
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    align-items: center;
+    /* Center images vertically in the space */
+    background-color: var(--bg-color);
+}
+
+.image-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Do not crop */
+}
+
+/* Pagination Dots */
+.pagination-dots {
+    height: 40px;
+    /* Space for dots */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    background-color: #a8a8a8;
+    /* Inactive dot color */
+    border-radius: 50%;
+    margin: 0 4px;
+    transition: background-color 0.2s;
+}
+
+.dot.active {
+    background-color: #0095f6;
+    /* Active blue color */
+}
